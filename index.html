@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; frame-src https://serbartemij-arch.github.io; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Artem.dev — веб-розробник | Сайти під ключ</title>
+<meta name="description" content="Портфоліо веб-розробника Artem: швидкі адаптивні сайти на чистому коді — лендинги, сайти-візитки, редизайн і доопрацювання.">
+<meta name="theme-color" content="#f2efe8">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Artem">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Artem.dev">
+<meta property="og:title" content="Artem.dev — веб-розробник | Сайти під ключ">
+<meta property="og:description" content="Швидкі адаптивні сайти на чистому коді: лендинги, візитки, редизайн, доопрацювання. Українська та російська версії.">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232d4a1a'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%23f2efe8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#artem","name":"Artem","alternateName":"Artem.dev","jobTitle":"Web developer","knowsLanguage":["uk","ru"],"knowsAbout":["HTML","CSS","JavaScript","TypeScript"],"sameAs":["https://t.me/Aramat_sake","https://www.instagram.com/serb_artem/","https://github.com/serbartemij-arch"]},{"@type":"WebSite","name":"Artem.dev","inLanguage":["uk","ru"],"about":{"@id":"#artem"}}]}</script>
+<style>
+:root{
+  --paper:#f2efe8;--paper-2:#e7e3d9;--ink:#121210;--mute:#5a564d;--g:#2d4a1a;--g-deep:#1d3011;--g-hl:#bcd596;--g-lt:#a9cf7c;--g-tint:#dfe8cc;--warn:#8a5a00;
+  --ok:#0b6e4f;--err:#b3261e;--r:6px;--gut:clamp(16px,4vw,40px);--hh:64px;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+p,h1,h2,h3,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;overflow-wrap:break-word;hyphens:auto}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;box-shadow:0 0 0 6px var(--g-hl)}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:var(--gut);top:-80px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:200;border-radius:var(--r)}
+.skip:focus{top:8px}
+.progress{position:fixed;inset:0 0 auto;height:3px;background:var(--g);transform:scaleX(0);transform-origin:0 50%;z-index:120;pointer-events:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,box-shadow .25s var(--ease)}
+.btn:hover{background:var(--g);color:var(--paper);transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}.btn.alt:hover{background:var(--g)}
+.btn[disabled]{opacity:.55;cursor:progress;transform:none;box-shadow:none}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:.92rem}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.hdr .wrap{height:var(--hh);display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{color:var(--g)}
+.nav{display:none}
+.nav a{display:inline-block;padding:10px 12px;text-decoration:none;font-weight:600;font-size:.95rem;position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.lang button{min-width:44px;min-height:40px;padding:0 10px;border:0;background:transparent;font:600 .85rem var(--mono);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.lang button+button{border-left:2px solid var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lang button:not([aria-pressed="true"]):hover{background:var(--paper-2)}
+.burger{width:48px;height:44px;border:2px solid var(--ink);border-radius:var(--r);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.burger i,.burger i::before,.burger i::after{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:transform .3s var(--ease),background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
+.hcta{display:none}
+.menu{position:fixed;inset:calc(var(--hh) + env(safe-area-inset-top)) 0 0;background:var(--ink);color:var(--paper);padding:24px max(var(--gut),env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column;overflow-y:auto;z-index:99;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s var(--ease),visibility 0s .45s}
+.menu.open{clip-path:inset(0);visibility:visible;transition:clip-path .45s var(--ease)}
+.menu a{font-size:clamp(1.6rem,7vw,2.4rem);font-weight:800;letter-spacing:-.03em;text-decoration:none;padding:10px 0;border-bottom:1px solid #3a3933;min-height:48px}
+.menu a:hover{color:var(--g-lt)}.menu :focus-visible{outline-color:var(--g-lt);box-shadow:none}
+.menu .btn{margin-top:24px;font-size:1rem;letter-spacing:0;background:var(--g-lt);color:var(--ink);border-color:var(--g-lt);font-weight:600}.menu .btn:hover{background:var(--paper);color:var(--ink)}
+
+/* Sections */
+section{padding-block:clamp(56px,9vw,128px);border-top:2px solid var(--ink)}
+.sh{display:grid;gap:16px;margin-bottom:clamp(32px,5vw,64px)}
+.sh .mono{color:var(--g)}
+.sh h2{font-size:clamp(2rem,1rem + 4.6vw,4.5rem);font-weight:800;max-width:18ch}
+.sh p{color:var(--mute);max-width:56ch}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sh .mono{color:var(--g-lt)}.dark .sh p{color:#b9b4a7}
+
+/* Hero */
+.hero{border-top:0;padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,96px)}
+.hero-grid{display:grid;gap:clamp(32px,5vw,64px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;margin-bottom:24px}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--g)}
+.hero h1{font-size:clamp(2.3rem,.9rem + 5.6vw,5.25rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 em{font-style:normal;background:linear-gradient(var(--g-hl),var(--g-hl)) 0 90%/100% .22em no-repeat}
+.lead{margin-top:24px;max-width:46ch;color:var(--mute);font-size:clamp(1.05rem,1rem + .4vw,1.3rem)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.spec{border:2px solid var(--ink);border-radius:var(--r);background:var(--paper-2);align-self:end}
+.spec .hd,.spec dl>div{display:grid;grid-template-columns:minmax(80px,.6fr) 1.4fr;gap:12px;padding:14px 18px}
+.spec dl>div{border-top:2px dashed var(--ink)}
+.spec dd a{text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:3px}.spec dd a:hover{background:var(--g-hl)}.spec dt{color:var(--mute)}.spec dd{font-weight:600;overflow-wrap:anywhere}
+.spec .hd{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between}
+
+/* About */
+.about{display:grid;gap:clamp(28px,5vw,64px)}
+.about .big{font-size:clamp(1.3rem,1rem + 1.6vw,2.2rem);line-height:1.25;letter-spacing:-.02em;font-weight:600;max-width:30ch}
+.about .txt{display:grid;gap:16px;color:var(--mute);max-width:60ch;align-content:start}
+.about .txt strong{color:var(--ink)}
+.pr{display:grid;gap:0;margin-top:12px;border-top:2px solid var(--ink)}
+.pr li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 0;border-bottom:2px solid var(--ink)}
+.pr b{display:block;color:var(--ink)}.pr .n{color:var(--g)}
+
+/* Tech */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:8px 18px;border:2px solid var(--paper);border-radius:999px;background:transparent;color:var(--paper);font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.filters button:not([aria-pressed="true"]):hover{background:#2c2b26}
+.dark :focus-visible{outline-color:var(--g-lt);box-shadow:0 0 0 6px var(--g-deep)}
+.tech{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6vw,20px)}
+.tc{background:var(--ink);border:2px solid #4a4840;border-radius:var(--r);padding:22px;display:grid;gap:14px;align-content:start;transition:background .3s var(--ease);min-width:0}
+.tc[hidden]{display:none}
+.tc:hover{background:#25241f;border-color:var(--g-lt)}
+.tc .g{width:56px;height:56px;display:grid;place-items:center;font:800 1.15rem var(--mono);border:2px solid var(--paper);transition:transform .35s var(--ease),background .25s,color .25s}
+.tc:hover .g{transform:rotate(-6deg) scale(1.08);background:var(--g-lt);border-color:var(--g-lt);color:var(--ink)}
+.tc:nth-child(3n+1) .g{border-radius:50%}.tc:nth-child(3n+2) .g{border-radius:var(--r)}.tc:nth-child(3n) .g{border-radius:50% 0 50% 0}
+.tc h3{font-size:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.tc h3 span{color:var(--g-lt);font-weight:400}
+.tc p{color:#b9b4a7;font-size:.96rem}
+.note{margin-top:20px;color:#b9b4a7;font-size:.9rem}
+
+/* Projects */
+.pg{display:grid;gap:clamp(16px,2.5vw,32px)}
+.pj{border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pj:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+.pv{aspect-ratio:16/10;border-bottom:2px solid var(--ink);overflow:hidden}
+.pv svg{width:100%;height:100%;transition:transform .6s var(--ease)}
+.pj:hover .pv svg{transform:scale(1.05)}
+.pb{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px;flex:1}
+.kind{align-self:flex-start;padding:3px 10px;background:var(--ink);color:var(--paper);border-radius:2px}
+.pb h3{font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem)}
+.pb p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1.5px solid var(--ink);border-radius:2px;padding:2px 8px}
+.pb .acts{margin-top:auto;padding-top:6px}
+
+/* Services */
+.svc{border-top:2px solid var(--ink)}
+.svc:last-child{border-bottom:2px solid var(--ink)}
+.svc summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:8px 18px;align-items:center;padding:clamp(16px,2.5vw,28px) 0;cursor:pointer;min-height:56px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary:hover h3{color:var(--g)}
+.svc .num{color:var(--g)}
+.svc h3{font-size:clamp(1.3rem,1rem + 1.8vw,2.4rem);transition:color .2s}
+.svc .term{grid-column:2;color:var(--mute)}
+.svc .pl{grid-column:3;grid-row:1;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease),background .2s;font-size:1.3rem;line-height:1}
+.svc[open] .pl{transform:rotate(45deg);background:var(--g);border-color:var(--g);color:var(--paper)}
+.svc .body{display:grid;gap:16px;padding:0 0 clamp(20px,3vw,32px);color:var(--mute);max-width:70ch}
+.svc .body ul{display:grid;gap:8px;color:var(--ink)}
+.svc .body li{padding-left:22px;position:relative}
+.svc .body li::before{content:"→";position:absolute;left:0;color:var(--g);font-weight:800}
+.svc .body .fine{font-size:.92rem}
+
+/* Process */
+.steps{display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 32px 56px;border-left:2px solid var(--paper);margin-left:18px}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-20px;top:0;width:38px;height:38px;border-radius:50%;background:var(--g-lt);color:var(--ink);font:800 1rem var(--mono);display:grid;place-items:center}
+.steps h3{font-size:1.5rem;margin-bottom:8px}
+.steps p{color:#b9b4a7;max-width:40ch}
+
+/* Why */
+.why{display:grid;gap:clamp(24px,4vw,48px)}
+.why li{border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:12px;align-content:start}
+.why h3{font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem)}
+.why p{color:var(--mute)}
+
+/* FAQ */
+.faq{max-width:900px}
+.faq details{border-top:2px solid var(--ink)}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:600;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.8rem/1 var(--mono);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--g)}
+.faq details p{color:var(--mute);padding-bottom:20px;max-width:62ch}
+
+/* Contact */
+.cg{display:grid;gap:clamp(28px,5vw,64px)}
+.links{display:grid;gap:12px;align-content:start}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border:2px solid var(--ink);border-radius:var(--r);text-decoration:none;font-weight:600;transition:background .2s,transform .25s var(--ease);min-height:60px}
+.links a[hidden]{display:none}
+.links a:hover{background:var(--ink);color:var(--paper);transform:translateX(6px)}
+.links small{font-weight:400;opacity:.75;overflow-wrap:anywhere}
+.links .mute{color:var(--mute);font-size:.92rem}
+.form{display:grid;gap:18px;border:2px solid var(--ink);border-radius:var(--r);padding:clamp(18px,3vw,36px);background:var(--paper-2)}
+.fld{display:grid;gap:6px;min-width:0}
+.fld label{font-weight:600;font-size:.95rem}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);transition:box-shadow .2s}
+.fld textarea{min-height:140px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--g-hl)}
+.fld.bad input,.fld.bad textarea,.fld.bad select{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.2)}
+.fld .er{display:none;color:var(--err);font-size:.88rem;font-weight:600}
+.fld.bad .er{display:block}
+.stat{padding:14px 16px;border-left:6px solid var(--ink);background:var(--paper);display:none;gap:10px}
+.stat.show{display:grid}
+.stat.ok{border-color:var(--ok)}.stat.err{border-color:var(--err)}.stat.warn{border-color:var(--warn)}
+.fine{color:var(--mute);font-size:.88rem}
+
+/* Footer */
+.ftr{border-top:2px solid var(--ink);padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
+.ftr .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.ftr p{color:var(--mute);font-size:.92rem}
+.top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s,background .2s;z-index:90}
+.top.show{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .3s var(--ease)}
+.top:hover{background:var(--g);color:var(--paper)}
+.top svg{width:20px;height:20px}
+
+/* Motion */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.swap main,.swap header,.swap footer{animation:sw .35s var(--ease)}
+@keyframes sw{from{opacity:.35}to{opacity:1}}
+
+@media (min-width:600px){
+  .pg{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .hcta{display:inline-flex}
+}
+@media (min-width:760px){
+  .about{grid-template-columns:1fr 1fr}
+  .cg{grid-template-columns:.8fr 1.2fr}
+  .steps{grid-template-columns:repeat(4,1fr);gap:24px}
+  .steps li{padding:56px 0 0;border-left:0;border-top:2px solid var(--paper);margin:18px 0 0}
+  .steps li::before{left:0;top:-20px}
+  .steps li:last-child{border-color:var(--paper)}
+}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:1.6fr 1fr;align-items:center}
+  .pg{grid-template-columns:repeat(12,1fr)}
+  .pj:nth-child(1){grid-column:span 7}
+  .pj:nth-child(2){grid-column:span 5}
+  .pj:nth-child(3){grid-column:span 12;flex-direction:row}
+  .pj:nth-child(3) .pv{flex:1.1;aspect-ratio:auto;min-height:280px;border-bottom:0;border-right:2px solid var(--ink)}
+  .pj:nth-child(3) .pb{flex:1;justify-content:center}
+  .pj:nth-child(3) .pb .acts{margin-top:12px}
+}
+@media (min-width:1080px){
+  .nav{display:flex}
+  .burger{display:none}
+  .logo{margin-right:0}
+  .hdr .wrap{gap:20px}
+  .nav{margin-inline:auto}
+}
+@media (min-width:1900px){html{font-size:112.5%}.wrap{max-width:1600px}}
+@media (max-width:359px){.lang button{min-width:38px;padding:0 6px}.logo{font-size:1.15rem}.svc summary{grid-template-columns:1fr auto}.svc .num{grid-column:1;grid-row:1}.svc h3{grid-column:1;grid-row:2}.svc .term{grid-column:1;grid-row:3}.svc .pl{grid-column:2;grid-row:1}}
+@media (max-height:480px) and (orientation:landscape){.menu a{font-size:1.3rem;padding:6px 0}}
+
+@media (min-width:600px){.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.tech{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.tech{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.links .cc{justify-content:flex-start;gap:16px;padding:16px 20px;min-height:76px}
+.ci{flex:none;width:48px;height:48px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s,transform .3s var(--ease)}
+.ci svg{width:22px;height:22px}
+.links .cc:hover .ci{background:var(--g-lt);color:var(--ink);border-color:var(--g-lt);transform:rotate(-8deg)}
+.ct{display:grid;min-width:0;flex:1}.ct b{font-size:1.1rem}.ct small{opacity:.8;overflow-wrap:anywhere}
+.ar{font-size:1.3rem;transition:transform .25s var(--ease)}.cc:hover .ar{transform:translate(3px,-3px)}
+.ox{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;margin-top:-18px;transition:grid-template-rows .35s var(--ease),opacity .3s,margin .35s var(--ease),visibility 0s .35s}
+.ox.open{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:0;transition:grid-template-rows .35s var(--ease),opacity .3s,margin .35s var(--ease)}
+.ox>.fld{min-height:0;overflow:hidden;padding:4px;margin:-4px}
+.rq{display:grid;gap:6px}.rq[hidden]{display:none}.rq label{font-weight:600;font-size:.95rem}.rq textarea{width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);font:400 .88rem/1.5 var(--mono);resize:vertical}
+.alts{display:flex;flex-wrap:wrap;gap:8px}.alts[hidden]{display:none}
+.svc .body .btn{justify-self:start}
+/* Кнопки зв'язку: Telegram — головна, Instagram — додаткова */
+.cta{display:grid;gap:12px}
+.cta .btn{width:100%;gap:12px;min-height:56px;text-align:center;line-height:1.25}
+.cta .btn svg{flex:none;width:22px;height:22px}
+.btn.tg{min-height:64px;font-size:1.1rem;background:var(--g);border-color:var(--g);color:var(--paper)}
+.btn.tg:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.ig{background:transparent;color:var(--ink)}
+.btn.ig:hover{background:var(--g);border-color:var(--g);color:var(--paper)}
+.links .cc.main{background:var(--g);border-color:var(--g);color:var(--paper)}
+.links .cc.main:hover{background:var(--ink);border-color:var(--ink)}
+@media (min-width:640px){.cta{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.btn[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.bd{justify-self:start;font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1.5px solid var(--g-lt);color:var(--g-lt);border-radius:2px}
+.bd.off{border-color:#6d6a5f;color:#b9b4a7}
+.more{border-top:2px solid var(--ink);padding-top:6px}
+.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font:400 1.4rem/1 var(--mono);margin-left:auto;transition:transform .3s var(--ease)}
+.more[open] summary::after{transform:rotate(45deg);color:var(--g)}
+.more ul{display:grid;gap:10px;padding:4px 0 8px}
+.more li{padding-left:22px;position:relative;font-size:.96rem;color:var(--ink)}
+.more li::before{content:"→";position:absolute;left:0;color:var(--g);font-weight:800}
+.more li b{color:var(--ink)}
+.fine a{text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:3px}
+.fine a:hover{background:var(--g-hl)}
+#copy-note:empty{display:none}
+.fl{display:flex;flex-wrap:wrap;gap:12px}
+.pvd{padding:0;border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);color:var(--ink);width:min(1180px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));max-width:none;max-height:none;margin:auto;overflow:hidden}
+.pvd[open]{display:flex;flex-direction:column}
+.pvd::backdrop{background:rgba(18,18,16,.72)}
+.pvd-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--paper-2)}
+.pvd-h h2{font-size:1rem;margin-right:auto;font-weight:600;letter-spacing:0;line-height:1.2}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;font-size:.92rem;border:0;background:transparent;font-weight:600;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:not([aria-pressed="true"]):hover{background:var(--paper)}
+.pvd-b{flex:1;min-height:0;display:grid;justify-items:center;background:var(--paper-2)}
+.pvd iframe{width:100%;height:100%;border:0;background:#fff}
+.pvd[data-view="mobile"] .pvd-b{padding:12px}
+.pvd[data-view="mobile"] iframe{width:390px;max-width:100%;border:2px solid var(--ink);border-radius:var(--r)}
+.pvd .fine{padding:8px 16px;border-top:2px solid var(--ink)}
+@media (max-width:599px){.pvd{width:100vw;height:100dvh;border-width:0;border-radius:0}.pvd-h{padding:10px 12px}}
+@keyframes ul{from{background-size:0 .22em}to{background-size:100% .22em}}
+.hero h1 em{animation:ul .9s .3s var(--ease) both}
+.logo:hover b,.logo:focus-visible b{animation:cr 1s steps(2) infinite}
+@keyframes cr{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.burger,.filters,.lang,.form .fld,.form .ox,.form .cta,.form .more,.form>.fine,.pvb{display:none!important}.menu{position:static;clip-path:none;visibility:visible;background:var(--paper-2);color:var(--ink);padding:8px var(--gut)}.menu a{font-size:1rem;border-color:var(--ink);padding:6px 0;min-height:44px}.menu .btn{display:none}@media (min-width:1080px){.menu{display:none}}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Перейти до змісту</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="#hero" class="logo" data-aria="logo_a" aria-label="Artem.dev — на головну">Artem<b>.</b>dev</a>
+    <nav class="nav" data-aria="nav_a" aria-label="Основна навігація">
+      <a href="#about" data-i="n_about">Про мене</a>
+      <a href="#tech" data-i="n_tech">Технології</a>
+      <a href="#projects" data-i="n_projects">Проєкти</a>
+      <a href="#services" data-i="n_services">Послуги</a>
+      <a href="#process" data-i="n_process">Процес</a>
+      <a href="#contact" data-i="n_contact">Контакти</a>
+    </nav>
+    <div class="lang" role="group" data-aria="lang_a" aria-label="Мова сайту">
+      <button type="button" data-lang="uk" lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a href="#contact" class="btn sm hcta" data-i="cta">Обговорити проєкт</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-aria="menu_open" aria-label="Відкрити меню"><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" data-aria="nav_m" aria-label="Мобільна навігація">
+  <a href="#about" data-i="n_about">Про мене</a>
+  <a href="#tech" data-i="n_tech">Технології</a>
+  <a href="#projects" data-i="n_projects">Проєкти</a>
+  <a href="#services" data-i="n_services">Послуги</a>
+  <a href="#process" data-i="n_process">Процес</a>
+  <a href="#faq" data-i="n_faq">FAQ</a>
+  <a href="#contact" data-i="n_contact">Контакти</a>
+  <a href="#contact" class="btn" data-i="cta">Обговорити проєкт</a>
+</nav>
+
+<main id="main">
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill mono"><i aria-hidden="true"></i><span data-i="status">Відкритий для нових проєктів</span></p>
+      <h1 data-i="h1">Роблю швидкі адаптивні сайти <em>під ключ</em></h1>
+      <p class="lead" data-i="lead">Проєктую, верстаю й запускаю сайти. Пишу чистий код без зайвих залежностей і перевіряю результат на смартфоні, планшеті та комп’ютері.</p>
+      <div class="acts">
+        <a class="btn" href="#projects" data-i="b_work">Переглянути роботи</a>
+        <a class="btn alt" href="#contact" data-i="b_write">Зв’язатися зі мною</a>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="hd mono"><span>developer.json</span><span aria-hidden="true">●</span></div>
+      <dl>
+      <div><dt class="mono" data-i="sp1k">Роль</dt><dd data-i="sp1v">Веб-розробник</dd></div>
+      <div><dt class="mono" data-i="sp2k">Підхід</dt><dd data-i="sp2v">Чистий код, mobile-first</dd></div>
+      <div><dt class="mono" data-i="sp3k">Мови сайту</dt><dd data-i="sp3v">Українська, російська</dd></div>
+      <div><dt class="mono" data-i="sp4k">Формат</dt><dd data-i="sp4v">Від ідеї до публікації</dd></div>
+      <div><dt class="mono" data-i="sp5k">Зв’язок</dt><dd><a href="https://t.me/Aramat_sake" target="_blank" rel="noopener noreferrer">@Aramat_sake</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2 class="mono" style="color:var(--g);margin-bottom:16px;font-weight:400;letter-spacing:.06em">01 — <span data-i="n_about">Про мене</span></h2>
+      <p class="big" data-i="a_big">Я веб-розробник: роблю сайти від ідеї до публікації — проєктую структуру, малюю інтерфейс, верстаю і запускаю.</p>
+    </div>
+    <div class="txt rv" style="--d:.1s">
+      <p data-i="a_p1">Я навчаюся й практикуюся на власних проєктах: курс із TypeScript, лендинг барбершопу, концепт кав’ярні. Приділяю увагу деталям і прагну, щоб кожна наступна робота була кращою за попередню. Мені важливо, щоб сайт був <strong>швидким</strong>, зручним на будь-якому екрані й зрозумілим відвідувачу.</p>
+      <ul class="pr">
+        <li><span class="mono n">A</span><span data-i="a_l1"><b>Чистий код.</b> Семантична верстка, зрозумілі стилі, нічого зайвого.</span></li>
+        <li><span class="mono n">B</span><span data-i="a_l2"><b>Mobile-first.</b> Спочатку перевіряю на смартфоні, потім розширюю до десктопа.</span></li>
+        <li><span class="mono n">C</span><span data-i="a_l3"><b>Прозора робота.</b> Показую проміжні результати й називаю строки заздалегідь.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tech" class="dark">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="mono">02 — <span data-i="n_tech">Технології</span></p>
+      <h2 data-i="t_h">Чим я працюю</h2>
+      <p data-i="t_p">Вісім напрямів у трьох категоріях. Основа сайтів — HTML, CSS і чистий JavaScript.</p>
+    </div>
+    <div class="filters rv" role="group" data-aria="f_a" aria-label="Фільтр за категорією">
+      <button type="button" data-f="all" aria-pressed="true" data-i="f_all">Усе</button>
+      <button type="button" data-f="front" aria-pressed="false">Frontend</button>
+      <button type="button" data-f="back" aria-pressed="false">Backend</button>
+      <button type="button" data-f="prog" aria-pressed="false" data-i="f_prog">Програмування</button>
+    </div>
+    <ul class="tech rv" id="tech-grid">
+      <li class="tc" data-c="front"><span class="g" aria-hidden="true">H5</span><h3>HTML5 <span class="mono">Frontend</span></h3><p data-i="t1">Семантична розмітка, форми, доступність і SEO-основа.</p><span class="bd" data-i="tb_y">У портфоліо</span></li>
+      <li class="tc" data-c="front"><span class="g" aria-hidden="true">C3</span><h3>CSS3 <span class="mono">Frontend</span></h3><p data-i="t2">Grid, Flexbox, адаптивність і стримані анімації.</p><span class="bd" data-i="tb_y">У портфоліо</span></li>
+      <li class="tc" data-c="front"><span class="g" aria-hidden="true">JS</span><h3>JavaScript <span class="mono">Frontend</span></h3><p data-i="t3">Інтерактив без фреймворків: меню, форми, перемикачі.</p><span class="bd" data-i="tb_y">У портфоліо</span></li>
+      <li class="tc" data-c="front"><span class="g" aria-hidden="true">jQ</span><h3>jQuery <span class="mono">Frontend</span></h3><p data-i="t4">Робота з існуючими сайтами, де вже використовується ця бібліотека.</p><span class="bd off" data-i="tb_n">Ще не в портфоліо</span></li>
+      <li class="tc" data-c="prog"><span class="g" aria-hidden="true">TS</span><h3>TypeScript <span class="mono" data-i="f_prog">Програмування</span></h3><p data-i="t5">Типізація й надійніший код. Застосований у навчальному курсі.</p><span class="bd" data-i="tb_y">У портфоліо</span></li>
+      <li class="tc" data-c="back"><span class="g" aria-hidden="true">PHP</span><h3>PHP <span class="mono">Backend</span></h3><p data-i="t6">Серверна логіка та обробники форм.</p><span class="bd off" data-i="tb_n">Ще не в портфоліо</span></li>
+      <li class="tc" data-c="prog"><span class="g" aria-hidden="true">Py</span><h3>Python <span class="mono" data-i="f_prog">Програмування</span></h3><p data-i="t7">Скрипти, автоматизація та серверні завдання.</p><span class="bd off" data-i="tb_n">Ще не в портфоліо</span></li>
+      <li class="tc" data-c="prog"><span class="g" aria-hidden="true">C#</span><h3>C# <span class="mono" data-i="f_prog">Програмування</span></h3><p data-i="t8">Програмування на платформі .NET.</p><span class="bd off" data-i="tb_n">Ще не в портфоліо</span></li>
+    </ul>
+    <p class="note" data-i="t_note">Рівні володіння навмисно не вказую у відсотках. Позначка «У портфоліо» означає, що технологію вже видно в проєктах нижче.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="mono">03 — <span data-i="n_projects">Проєкти</span></p>
+      <h2 data-i="p_h">Обрані роботи</h2>
+      <p data-i="p_p">Три проєкти з різними завданнями: навчання, сайт із записом і сайт закладу. Кожен позначений чесно — навчальний, демо чи концепт. Демо можна переглянути прямо тут: у версії для комп’ютера та смартфона.</p>
+    </div>
+    <div class="pg">
+      <article class="pj rv">
+        <div class="pv"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" data-aria="pv1" aria-label="Прев’ю: курс із TypeScript"><rect width="320" height="200" fill="#17325f"/><rect x="34" y="30" width="252" height="140" rx="8" fill="#0d0f12"/><circle cx="50" cy="45" r="3.5" fill="#3a4350"/><circle cx="62" cy="45" r="3.5" fill="#3a4350"/><circle cx="74" cy="45" r="3.5" fill="#3a4350"/><rect x="52" y="64" width="46" height="7" rx="3" fill="#3b82f6"/><rect x="104" y="64" width="80" height="7" rx="3" fill="#6ee7b7"/><rect x="64" y="82" width="64" height="7" rx="3" fill="#98a2b0" opacity=".6"/><rect x="134" y="82" width="52" height="7" rx="3" fill="#f0b672"/><rect x="64" y="100" width="90" height="7" rx="3" fill="#98a2b0" opacity=".6"/><rect x="52" y="118" width="36" height="7" rx="3" fill="#3b82f6"/><rect x="228" y="130" width="46" height="24" rx="6" fill="#3b82f6"/><text x="251" y="146" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">TS</text></svg></div>
+        <div class="pb">
+          <span class="kind mono" data-i="k_edu">Навчальний проєкт</span>
+          <h3 data-i="pj1h">Інтерактивний курс із TypeScript</h3>
+          <p data-i="pj1p">Освітня платформа з уроками та прикладами коду: можна вчитися у своєму темпі й одразу пробувати написане.</p>
+          <div class="tags mono"><span>HTML5</span><span>CSS3</span><span>TypeScript</span></div>
+          <details class="more"><summary data-i="pd_more">Що в проєкті</summary><ul data-i="pj1d"><li><b>Завдання:</b> зробити навчальний матеріал із TypeScript, який можна проходити у власному темпі й одразу практикувати.</li><li><b>Реалізація:</b> уроки з прикладами коду; стек — HTML5, CSS3, TypeScript.</li></ul></details>
+          <div class="acts"><a class="btn sm" href="https://serbartemij-arch.github.io/typescript-course/" target="_blank" rel="noopener noreferrer"><span data-i="demo">Демо</span><span aria-hidden="true">↗</span></a><button type="button" class="btn sm alt pvb" data-pv="https://serbartemij-arch.github.io/typescript-course/" data-i="pv_btn" hidden>Перегляд тут</button><a class="btn sm alt" href="https://github.com/serbartemij-arch/typescript-course" target="_blank" rel="noopener noreferrer" data-i="code">Код</a></div>
+        </div>
+      </article>
+      <article class="pj rv" style="--d:.1s">
+        <div class="pv"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" data-aria="pv2" aria-label="Прев’ю: лендинг барбершопу"><rect width="320" height="200" fill="#1c1914"/><g transform="rotate(-18 160 100)"><rect x="-10" y="60" width="340" height="12" fill="#c8a36a" opacity=".2"/><rect x="-10" y="86" width="340" height="12" fill="#c8a36a" opacity=".12"/><rect x="-10" y="112" width="340" height="12" fill="#c8a36a" opacity=".2"/></g><text x="40" y="92" font-size="30" font-weight="800" fill="#f3ead9" font-family="sans-serif">BLADE</text><text x="40" y="124" font-size="30" font-weight="800" fill="#c8a36a" font-family="sans-serif">&amp; CO</text><rect x="40" y="142" width="96" height="26" rx="4" fill="#c8a36a"/><rect x="226" y="40" width="54" height="120" rx="6" fill="#0d0f12" opacity=".7"/><rect x="234" y="52" width="38" height="6" rx="3" fill="#c8a36a"/><rect x="234" y="80" width="38" height="6" rx="3" fill="#c8a36a"/><rect x="234" y="108" width="38" height="6" rx="3" fill="#c8a36a"/></svg></div>
+        <div class="pb">
+          <span class="kind mono" data-i="k_demo">Демо-робота</span>
+          <h3 data-i="pj2h">Лендинг для барбершопу</h3>
+          <p data-i="pj2p">Сайт із прайсом, описом послуг і записом: відвідувач обирає послугу й залишає заявку за хвилину.</p>
+          <div class="tags mono"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <details class="more"><summary data-i="pd_more">Що в проєкті</summary><ul data-i="pj2d"><li><b>Завдання:</b> показати послуги та ціни й дати відвідувачу змогу залишити заявку за хвилину.</li><li><b>Реалізація:</b> прайс, опис послуг, вибір послуги та форма запису; стек — HTML5, CSS3, JavaScript.</li></ul></details>
+          <div class="acts"><a class="btn sm" href="https://serbartemij-arch.github.io/Barbershop-landing/" target="_blank" rel="noopener noreferrer"><span data-i="demo">Демо</span><span aria-hidden="true">↗</span></a><button type="button" class="btn sm alt pvb" data-pv="https://serbartemij-arch.github.io/Barbershop-landing/" data-i="pv_btn" hidden>Перегляд тут</button><a class="btn sm alt" href="https://github.com/serbartemij-arch/Barbershop-landing" target="_blank" rel="noopener noreferrer" data-i="code">Код</a></div>
+        </div>
+      </article>
+      <article class="pj rv" style="--d:.2s">
+        <div class="pv"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" data-aria="pv3" aria-label="Прев’ю: сайт кав’ярні ROAST &amp; CRUMB"><rect width="320" height="200" fill="#2b1d14"/><circle cx="238" cy="102" r="62" fill="#3b2619"/><circle cx="238" cy="102" r="46" fill="#4c3322"/><circle cx="238" cy="102" r="30" fill="#e7d3b8"/><circle cx="238" cy="102" r="24" fill="#6b4630"/><text x="34" y="86" font-size="24" font-weight="800" fill="#f1e4d0" font-family="sans-serif">ROAST</text><text x="34" y="114" font-size="24" font-weight="800" fill="#d9a066" font-family="sans-serif">&amp; CRUMB</text><rect x="34" y="134" width="84" height="8" rx="4" fill="#f1e4d0" opacity=".25"/><rect x="34" y="150" width="60" height="8" rx="4" fill="#f1e4d0" opacity=".15"/></svg></div>
+        <div class="pb">
+          <span class="kind mono" data-i="k_concept">Концепт</span>
+          <h3>ROAST &amp; CRUMB</h3>
+          <p data-i="pj3p">Концепт сайту крафтової кав’ярні та пекарні: редакційний дизайн, меню, демо-кошик і бронювання столика.</p>
+          <div class="tags mono"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span></div>
+          <details class="more"><summary data-i="pd_more">Що в проєкті</summary><ul data-i="pj3d"><li><b>Завдання:</b> передати настрій крафтової кав’ярні та пекарні редакційним дизайном.</li><li><b>Реалізація:</b> меню, демо-кошик і бронювання столика — це демонстрація інтерфейсу; стек — HTML5, CSS3, JavaScript, GitHub Pages.</li></ul></details>
+          <div class="acts"><a class="btn sm" href="https://serbartemij-arch.github.io/ROAST-CRUMB/" target="_blank" rel="noopener noreferrer"><span data-i="demo">Демо</span><span aria-hidden="true">↗</span></a><button type="button" class="btn sm alt pvb" data-pv="https://serbartemij-arch.github.io/ROAST-CRUMB/" data-i="pv_btn" hidden>Перегляд тут</button><a class="btn sm alt" href="https://github.com/serbartemij-arch/ROAST-CRUMB" target="_blank" rel="noopener noreferrer" data-i="code">Код</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="mono">04 — <span data-i="n_services">Послуги</span></p>
+      <h2 data-i="s_h">Що я роблю</h2>
+      <p data-i="s_p">Строки орієнтовні, не гарантовані: точні домовляємося після обговорення задачі. Вартість визначається індивідуально.</p>
+    </div>
+    <div class="rv">
+      <details class="svc" open><summary><span class="num mono">01</span><h3 data-i="sv1h">Лендинг</h3><span class="term mono" data-i="sv1t">Орієнтовно 5–8 днів</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><p data-i="sv1p">Односторінковий сайт для продукту, послуги, події, реклами чи презентації.</p><ul data-i="sv1l"><li>Структура й тексти блоків</li><li>Унікальний дизайн і адаптивна верстка</li><li>Форма заявки з перевіркою даних</li><li>Базова SEO-розмітка та публікація</li></ul><a class="btn sm" href="#contact" data-type="landing" data-i="disc">Обговорити цю послугу</a></div></details>
+      <details class="svc"><summary><span class="num mono">02</span><h3 data-i="sv2h">Багатосторінковий сайт</h3><span class="term mono" data-i="sv2t">Орієнтовно 10–20 днів</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><p data-i="sv2p">Повноцінний сайт із кількома самостійними сторінками: головна, про компанію, послуги, портфоліо, блог, контакти та інші.</p><ul data-i="sv2l"><li>Єдина дизайн-система та спільна навігація</li><li>Адаптивна верстка й внутрішні переходи</li><li>SEO-структура, інтерактивні елементи, форми</li><li>Додатковий функціонал за домовленістю</li></ul><p class="fine" data-i="sv2f">Строк може збільшитися залежно від кількості сторінок, складності дизайну та функціоналу.</p><a class="btn sm" href="#contact" data-type="multi" data-i="disc">Обговорити цю послугу</a></div></details>
+      <details class="svc"><summary><span class="num mono">03</span><h3 data-i="sv3h">Сайт-візитка</h3><span class="term mono" data-i="sv3t">Орієнтовно 3–6 днів</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><p data-i="sv3p">Невеликий сайт для спеціаліста, компанії або особистого бренду: хто ви, що робите, як з вами зв’язатися.</p><a class="btn sm" href="#contact" data-type="card" data-i="disc">Обговорити цю послугу</a></div></details>
+      <details class="svc"><summary><span class="num mono">04</span><h3 data-i="sv4h">Редизайн сайту</h3><span class="term mono" data-i="sv4t">Строк — після аналізу проєкту</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><p data-i="sv4p">Повне або часткове оновлення наявного сайту.</p><ul data-i="sv4l"><li>Новий дизайн і покращення UX/UI</li><li>Виправлення помилок та адаптація</li><li>Оптимізація й переробка структури</li></ul><a class="btn sm" href="#contact" data-type="redesign" data-i="disc">Обговорити цю послугу</a></div></details>
+      <details class="svc"><summary><span class="num mono">05</span><h3 data-i="sv5h">Доопрацювання сайту</h3><span class="term mono" data-i="sv5t">Строк залежить від задачі</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><ul data-i="sv5l"><li>Виправлення помилок верстки</li><li>Нові секції, функції та інтерактив</li><li>Адаптивність під смартфони й планшети</li><li>Оптимізація наявного коду</li></ul><a class="btn sm" href="#contact" data-type="fix" data-i="disc">Обговорити цю послугу</a></div></details>
+      <details class="svc"><summary><span class="num mono">06</span><h3 data-i="sv6h">Індивідуальна розробка</h3><span class="term mono" data-i="sv6t">Строк і вартість — за ТЗ</span><span class="pl" aria-hidden="true">+</span></summary>
+        <div class="body"><p data-i="sv6p">Рішення під конкретні потреби: коли стандартні варіанти не підходять, опишіть задачу — і разом знайдемо формат.</p><a class="btn sm" href="#contact" data-type="custom" data-i="disc">Обговорити цю послугу</a></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="dark">
+  <div class="wrap">
+    <div class="sh rv"><p class="mono">05 — <span data-i="n_process">Процес</span></p><h2 data-i="pr_h">Як ми працюємо</h2></div>
+    <ol class="steps rv"><li><h3 data-i="st1h">Обговорення ідеї</h3><p data-i="st1p">Ви розповідаєте про задачу, мету й аудиторію.</p></li><li><h3 data-i="st2h">Аналіз вимог</h3><p data-i="st2p">Уточнюю деталі, обсяг роботи та орієнтовні строки.</p></li><li><h3 data-i="st3h">Планування структури</h3><p data-i="st3p">Продумую сторінки, блоки та шлях відвідувача.</p></li><li><h3 data-i="st4h">Дизайн і погодження</h3><p data-i="st4p">Готую візуальний напрям і узгоджую його з вами.</p></li><li><h3 data-i="st5h">Розробка</h3><p data-i="st5p">Верстаю й програмую сайт вручну, показую проміжні результати.</p></li><li><h3 data-i="st6h">Тестування</h3><p data-i="st6p">Перевіряю сайт на різних екранах і роботу форм.</p></li><li><h3 data-i="st7h">Виправлення недоліків</h3><p data-i="st7p">Вношу правки за результатами перевірки та вашими зауваженнями.</p></li><li><h3 data-i="st8h">Публікація</h3><p data-i="st8p">Публікую сайт і перевіряю, що він відкривається коректно.</p></li></ol>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sh rv"><p class="mono">06 — <span data-i="w_k">Чому я</span></p><h2 data-i="w_h">Чому варто обрати мене</h2></div>
+    <ul class="why"><li class="rv"><h3 data-i="w1h">Індивідуальний підхід</h3><p data-i="w1p">Кожен сайт проєктую під конкретну задачу, а не підганяю готовий шаблон.</p></li><li class="rv" style="--d:.1s"><h3 data-i="w2h">Чистий код</h3><p data-i="w2p">Семантична верстка й зрозумілі стилі: код легко читати, змінювати та передати іншому розробнику.</p></li><li class="rv" style="--d:.2s"><h3 data-i="w3h">Адаптивність</h3><p data-i="w3p">Сайт будується так, щоб однаково зручно відкриватися на смартфоні, планшеті й широкому моніторі.</p></li><li class="rv"><h3 data-i="w4h">Прозорі строки</h3><p data-i="w4p">Орієнтовний строк називаю до старту й одразу попереджаю, якщо задача виявилась складнішою.</p></li><li class="rv" style="--d:.1s"><h3 data-i="w5h">Зрозуміла комунікація</h3><p data-i="w5p">Пояснюю простими словами й показую проміжні результати, щоб правки вносились вчасно.</p></li><li class="rv" style="--d:.2s"><h3 data-i="w6h">Подальше доопрацювання</h3><p data-i="w6p">Сайт можна розвивати: додавати сторінки, секції та нові функції без переробки з нуля.</p></li></ul>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sh rv"><p class="mono">07 — FAQ</p><h2 data-i="q_h">Часті запитання</h2></div>
+    <div class="faq rv"><details><summary data-i="q1">Скільки коштує створення сайту?</summary><p data-i="a1">Вартість залежить від задачі, кількості сторінок і функціоналу, тому фіксованих цін немає. Опишіть задачу — і я назву умови.</p></details><details><summary data-i="q2">Скільки часу займає розробка?</summary><p data-i="a2">Орієнтовно: сайт-візитка — 3–6 днів, лендинг — 5–8, багатосторінковий сайт — 10–20. Точний строк узгоджуємо після аналізу задачі; гарантувати його наперед не можна.</p></details><details><summary data-i="q3">Чи можна замовити багатосторінковий сайт?</summary><p data-i="a3">Так. Це повноцінний сайт із кількома окремими сторінками: головна, про компанію, послуги, портфоліо, блог, контакти та інші за потреби.</p></details><details><summary data-i="q4">Чи можна переробити вже наявний сайт?</summary><p data-i="a4">Так: це редизайн або часткове доопрацювання. Спершу аналізую поточний проєкт і лише потім називаю обсяг і строк.</p></details><details><summary data-i="q5">Чи буде сайт адаптований для смартфонів?</summary><p data-i="a5">Так, адаптивність входить у кожну роботу: верстка розрахована на екрани від малих смартфонів до широких моніторів.</p></details><details><summary data-i="q6">Чи можна додати нові функції?</summary><p data-i="a6">Так: форми, інтерактивні блоки, перемикач мов тощо. Складні функції обговорюємо окремо — для деяких потрібна серверна частина.</p></details><details><summary data-i="q7">Які матеріали потрібно надати для початку?</summary><p data-i="a7">Опис задачі й цілей сайту, тексти або тези, логотип і кольори (якщо є), приклади сайтів, які подобаються. Чого не вистачає — продумаємо разом.</p></details><details><summary data-i="q8">Як відбувається комунікація?</summary><p data-i="a8">Зручним для вас способом: Telegram, Instagram або телефон. Під час роботи показую проміжні результати, щоб правки вносились вчасно.</p></details></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sh rv"><p class="mono">08 — <span data-i="n_contact">Контакти</span></p><h2 data-i="c_h">Розкажіть про задачу</h2></div>
+    <div class="cg">
+      <div class="links rv">
+        <a class="cc main" href="https://t.me/Aramat_sake" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4 2.8 11.2c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.2c.2-.8-.6-1.5-1.4-1.2Z"/><path d="m7.4 14.5 10-6.3"/></svg></span><span class="ct"><b>Telegram</b><small><span>@Aramat_sake</span> · <span data-i="tg_s">Написати в Telegram</span></small></span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="cc" href="https://ig.me/m/serb_artem" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span><span class="ct"><b>Instagram</b><small><span>@serb_artem</span> · <span data-i="ig_s">Написати в Direct</span></small></span><span class="ar" aria-hidden="true">↗</span></a>
+        <a class="cc" href="tel:+380686505698"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span class="ct"><b data-i="ph_t">Телефон</b><small><span>0686505698</span> · <span data-i="ph_s">Зателефонувати</span></small></span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <form class="form rv" id="form" novalidate style="--d:.1s">
+        <div class="fld"><label for="f-name" data-i="l_name">Ім’я</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="e-name" data-ph="ph_name" placeholder="Як до вас звертатися"><span class="er" id="e-name" data-i="e_name">Введіть ім’я — щонайменше 2 символи.</span></div>
+        <div class="fld"><label for="f-type" data-i="l_type">Тип проєкту</label><select id="f-type" name="type"><option value="landing" data-i="o1">Лендинг</option><option value="multi" data-i="o2">Багатосторінковий сайт</option><option value="card" data-i="o3">Сайт-візитка</option><option value="redesign" data-i="o4">Редизайн</option><option value="fix" data-i="o5">Доопрацювання</option><option value="custom" data-i="o6">Індивідуальна розробка</option><option value="other" data-i="o7">Інше</option></select></div>
+        <div class="ox" id="ox" inert><div class="fld"><label for="f-other" data-i="l_other">Опишіть свій тип проєкту</label><input id="f-other" name="other" aria-describedby="e-other" data-ph="ph_other" placeholder="Наприклад: інтерактивний сервіс, вебзастосунок або щось інше..."><span class="er" id="e-other" data-i="e_other">Опишіть тип проєкту — щонайменше 3 символи.</span></div></div>
+        <div class="fld"><label for="f-msg" data-i="l_msg">Повідомлення</label><textarea id="f-msg" name="message" maxlength="1500" required aria-required="true" aria-describedby="e-msg" data-ph="ph_msg" placeholder="Що потрібно зробити і до якого строку"></textarea><span class="er" id="e-msg" data-i="e_msg">Опишіть задачу — щонайменше 10 символів.</span></div>
+        <details class="more"><summary data-i="hint_s">Що вказати в описі?</summary><ul data-i="hint_l"><li>Для чого сайт і для кого він</li><li>Бажаний строк</li><li>Приклади сайтів, які подобаються</li><li>Чи є логотип, тексти й фото</li></ul></details>
+        <div class="cta">
+          <button class="btn tg" type="submit" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4 2.8 11.2c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.2c.2-.8-.6-1.5-1.4-1.2Z"/><path d="m7.4 14.5 10-6.3"/></svg><span data-i="send">Обговорити проєкт у Telegram</span></button>
+          <a class="btn ig" id="ig" href="https://ig.me/m/serb_artem" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg><span data-i="send_ig">Написати в Instagram</span></a>
+        </div>
+        <p class="fine"><span data-i="ig_alt_t">Instagram не відкривається?</span> <a href="https://www.instagram.com/serb_artem/" target="_blank" rel="noopener noreferrer" data-i="ig_alt_l">Перейти в профіль</a></p>
+        <div class="stat" id="stat" role="status" aria-live="polite"><p id="stat-t"></p><p class="fine" id="copy-note"></p><button type="button" class="btn sm alt" id="copy" hidden data-i="copy">Скопіювати текст заявки</button><div class="alts" id="alts" hidden><a class="btn sm" id="tg-alt" href="https://t.me/Aramat_sake" target="_blank" rel="noopener noreferrer" data-i="go_tg" hidden>Відкрити Telegram</a><a class="btn sm" id="ig-dm" href="https://ig.me/m/serb_artem" target="_blank" rel="noopener noreferrer" data-i="go_ig" hidden>Відкрити Direct</a><a class="btn sm alt" id="ig-pr" href="https://www.instagram.com/serb_artem/" target="_blank" rel="noopener noreferrer" data-i="go_igp" hidden>Профіль Instagram</a></div></div>
+        <div class="rq" id="reqbox" hidden><label for="req-text" data-i="req_l">Текст заявки (можна виділити й скопіювати вручну)</label><textarea id="req-text" readonly rows="7"></textarea></div>
+        <noscript><p class="stat show warn" style="display:block">Для роботи форми потрібен JavaScript. Напишіть у <a href="https://t.me/Aramat_sake">Telegram (@Aramat_sake)</a> або <a href="https://ig.me/m/serb_artem">Instagram (@serb_artem)</a>, чи зателефонуйте: 0686505698.</p></noscript>
+        <p class="fine" data-i="f_note">Заявка не надсилається автоматично: повідомлення ви підтверджуєте самі — у Telegram або Instagram. Чернетка зберігається лише в цій вкладці браузера.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Artem.dev. <span data-i="rights">Усі права захищено.</span></p>
+    <div class="fl"><a class="btn sm alt" href="https://github.com/serbartemij-arch" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="btn sm alt" href="#top"><span aria-hidden="true">↑</span> <span data-i="up">Нагору</span></a></div>
+  </div>
+</footer>
+<button class="top" id="totop" type="button" data-aria="up" aria-label="Нагору" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<dialog class="pvd" id="pvd" aria-labelledby="pvd-t" data-view="desktop">
+  <div class="pvd-h">
+    <h2 id="pvd-t"></h2>
+    <div class="seg" role="group" data-aria="pv_view" aria-label="Вигляд сторінки"><button type="button" data-vw="desktop" aria-pressed="true" data-i="pv_desk">Комп’ютер</button><button type="button" data-vw="mobile" aria-pressed="false" data-i="pv_mob">Смартфон</button></div>
+    <a class="btn sm alt" id="pvd-open" href="#" target="_blank" rel="noopener noreferrer" data-i="pv_open">Відкрити в новій вкладці ↗</a>
+    <button type="button" class="btn sm" id="pvd-x" data-i="pv_close">Закрити</button>
+  </div>
+  <div class="pvd-b" id="pvd-b"></div>
+  <p class="fine" data-i="pv_note">Це жива демо-сторінка в рамці. Якщо вона не завантажилась — відкрийте її в новій вкладці.</p>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+
+/* ===== Контакти ===== */
+var TG_URL='https://t.me/Aramat_sake',IG_DM='https://ig.me/m/serb_artem',IG_PROFILE='https://www.instagram.com/serb_artem/';
+
+/* ===== Переклади =====
+   UA береться з розмітки (data-i / data-ph / data-aria), RU — зі словника нижче.
+   Динамічні рядки: UKd (UA) і RU. */
+var RU={
+skip:'Перейти к содержимому',n_about:'Обо мне',n_tech:'Технологии',n_projects:'Проекты',n_services:'Услуги',n_process:'Процесс',n_faq:'FAQ',n_contact:'Контакты',cta:'Обсудить проект',
+logo_a:'Artem.dev — на главную',nav_a:'Основная навигация',nav_m:'Мобильная навигация',lang_a:'Язык сайта',menu_open:'Открыть меню',menu_close:'Закрыть меню',
+status:'Открыт для новых проектов',h1:'Делаю быстрые адаптивные сайты <em>под ключ</em>',lead:'Проектирую, верстаю и запускаю сайты. Пишу чистый код без лишних зависимостей и проверяю результат на смартфоне, планшете и компьютере.',
+b_work:'Посмотреть работы',b_write:'Связаться со мной',sp1k:'Роль',sp1v:'Веб-разработчик',sp2k:'Подход',sp2v:'Чистый код, mobile-first',sp3k:'Языки сайта',sp3v:'Украинский, русский',sp4k:'Формат',sp4v:'От идеи до публикации',
+a_big:'Я веб-разработчик: делаю сайты от идеи до публикации — проектирую структуру, рисую интерфейс, верстаю и запускаю.',
+a_p1:'Я учусь и практикуюсь на собственных проектах: курс по TypeScript, лендинг барбершопа, концепт кофейни. Уделяю внимание деталям и стремлюсь, чтобы каждая следующая работа была лучше предыдущей. Мне важно, чтобы сайт был <strong>быстрым</strong>, удобным на любом экране и понятным посетителю.',
+a_l1:'<b>Чистый код.</b> Семантичная вёрстка, понятные стили, ничего лишнего.',a_l2:'<b>Mobile-first.</b> Сначала проверяю на смартфоне, затем расширяю до десктопа.',a_l3:'<b>Прозрачная работа.</b> Показываю промежуточные результаты и называю сроки заранее.',
+t_h:'С чем я работаю',t_p:'Восемь направлений в трёх категориях. Основа сайтов — HTML, CSS и чистый JavaScript.',f_a:'Фильтр по категории',f_all:'Всё',f_prog:'Программирование',
+t1:'Семантическая разметка, формы, доступность и SEO-основа.',t2:'Grid, Flexbox, адаптивность и сдержанные анимации.',t3:'Интерактив без фреймворков: меню, формы, переключатели.',t4:'Работа с существующими сайтами, где уже используется эта библиотека.',t5:'Типизация и более надёжный код. Применён в учебном курсе.',t6:'Серверная логика и обработчики форм.',t7:'Скрипты, автоматизация и серверные задачи.',t8:'Программирование на платформе .NET.',
+t_note:'Уровни владения намеренно не указываю в процентах. Отметка «В портфолио» означает, что технология уже видна в проектах ниже.',
+p_h:'Избранные работы',p_p:'Три проекта с разными задачами: обучение, сайт с записью и сайт заведения. Каждый помечен честно — учебный, демо или концепт. Демо можно посмотреть прямо здесь: в версии для компьютера и смартфона.',
+k_edu:'Учебный проект',k_demo:'Демо-работа',k_concept:'Концепт',demo:'Демо',code:'Код',
+pv1:'Превью: курс по TypeScript',pv2:'Превью: лендинг барбершопа',pv3:'Превью: сайт кофейни ROAST & CRUMB',
+pj1h:'Интерактивный курс по TypeScript',pj1p:'Образовательная платформа с уроками и примерами кода: можно учиться в своём темпе и сразу пробовать написанное.',
+pj2h:'Лендинг для барбершопа',pj2p:'Сайт с прайсом, описанием услуг и записью: посетитель выбирает услугу и оставляет заявку за минуту.',
+pj3p:'Концепт сайта крафтовой кофейни и пекарни: редакционный дизайн, меню, демо-корзина и бронирование столика.',
+s_h:'Что я делаю',s_p:'Сроки ориентировочные, не гарантированные: точные согласуем после обсуждения задачи. Стоимость определяется индивидуально.',
+sv1h:'Лендинг',sv1t:'Ориентировочно 5–8 дней',sv1p:'Одностраничный сайт для продукта, услуги, мероприятия, рекламы или презентации.',sv1l:'<li>Структура и тексты блоков</li><li>Уникальный дизайн и адаптивная вёрстка</li><li>Форма заявки с проверкой данных</li><li>Базовая SEO-разметка и публикация</li>',
+sv2h:'Многостраничный сайт',sv2t:'Ориентировочно 10–20 дней',sv2p:'Полноценный сайт с несколькими самостоятельными страницами: главная, о компании, услуги, портфолио, блог, контакты и другие.',sv2l:'<li>Единая дизайн-система и общая навигация</li><li>Адаптивная вёрстка и внутренние переходы</li><li>SEO-структура, интерактивные элементы, формы</li><li>Дополнительный функционал по договорённости</li>',sv2f:'Срок может увеличиться в зависимости от количества страниц, сложности дизайна и функциональности.',
+sv3h:'Сайт-визитка',sv3t:'Ориентировочно 3–6 дней',sv3p:'Небольшой сайт для специалиста, компании или личного бренда: кто вы, чем занимаетесь, как с вами связаться.',
+sv4h:'Редизайн сайта',sv4t:'Срок — после анализа проекта',sv4p:'Полное или частичное обновление существующего сайта.',sv4l:'<li>Новый дизайн и улучшение UX/UI</li><li>Исправление ошибок и адаптация</li><li>Оптимизация и переработка структуры</li>',
+sv5h:'Доработка сайта',sv5t:'Срок зависит от задачи',sv5l:'<li>Исправление ошибок вёрстки</li><li>Новые секции, функции и интерактив</li><li>Адаптивность под смартфоны и планшеты</li><li>Оптимизация существующего кода</li>',
+sv6h:'Индивидуальная разработка',sv6t:'Срок и стоимость — по ТЗ',sv6p:'Решения под конкретные потребности: когда стандартные варианты не подходят, опишите задачу — и вместе найдём формат.',
+pr_h:'Как мы работаем',st1h:'Обсуждение идеи',st1p:'Вы рассказываете о задаче, цели и аудитории.',st2h:'Анализ требований',st2p:'Уточняю детали, объём работы и ориентировочные сроки.',st3h:'Планирование структуры',st3p:'Продумываю страницы, блоки и путь посетителя.',st4h:'Дизайн и согласование',st4p:'Готовлю визуальное направление и согласовываю его с вами.',st5h:'Разработка',st5p:'Верстаю и программирую сайт вручную, показываю промежуточные результаты.',st6h:'Тестирование',st6p:'Проверяю сайт на разных экранах и работу форм.',st7h:'Исправление недочётов',st7p:'Вношу правки по результатам проверки и вашим замечаниям.',st8h:'Публикация',st8p:'Публикую сайт и проверяю, что он открывается корректно.',
+w_k:'Почему я',w_h:'Почему стоит выбрать меня',w1h:'Индивидуальный подход',w1p:'Каждый сайт проектирую под конкретную задачу, а не подгоняю готовый шаблон.',w2h:'Чистый код',w2p:'Семантическая вёрстка и понятные стили: код легко читать, менять и передать другому разработчику.',w3h:'Адаптивность',w3p:'Сайт строится так, чтобы одинаково удобно открываться на смартфоне, планшете и широком мониторе.',w4h:'Прозрачные сроки',w4p:'Ориентировочный срок называю до старта и сразу предупреждаю, если задача оказалась сложнее.',w5h:'Понятная коммуникация',w5p:'Объясняю простыми словами и показываю промежуточные результаты, чтобы правки вносились вовремя.',w6h:'Дальнейшая доработка',w6p:'Сайт можно развивать: добавлять страницы, секции и новые функции без переделки с нуля.',
+q_h:'Частые вопросы',q1:'Сколько стоит создание сайта?',a1:'Стоимость зависит от задачи, количества страниц и функциональности, поэтому фиксированных цен нет. Опишите задачу — и я назову условия.',q2:'Сколько времени занимает разработка?',a2:'Ориентировочно: сайт-визитка — 3–6 дней, лендинг — 5–8, многостраничный сайт — 10–20. Точный срок согласуем после анализа задачи; гарантировать его заранее нельзя.',q3:'Можно ли заказать многостраничный сайт?',a3:'Да. Это полноценный сайт с несколькими отдельными страницами: главная, о компании, услуги, портфолио, блог, контакты и другие при необходимости.',q4:'Можно ли переделать уже существующий сайт?',a4:'Да: это редизайн или частичная доработка. Сначала анализирую текущий проект и только потом называю объём и срок.',q5:'Будет ли сайт адаптирован для смартфонов?',a5:'Да, адаптивность входит в каждую работу: вёрстка рассчитана на экраны от маленьких смартфонов до широких мониторов.',q6:'Можно ли добавить новые функции?',a6:'Да: формы, интерактивные блоки, переключатель языков и другое. Сложные функции обсуждаем отдельно — для некоторых нужна серверная часть.',q7:'Какие материалы нужно предоставить для начала?',a7:'Описание задачи и целей сайта, тексты или тезисы, логотип и цвета (если есть), примеры понравившихся сайтов. Чего не хватает — продумаем вместе.',q8:'Как происходит коммуникация?',a8:'Удобным для вас способом: Telegram, Instagram или телефон. Во время работы показываю промежуточные результаты, чтобы правки вносились вовремя.',
+c_h:'Расскажите о задаче',
+l_name:'Имя',ph_name:'Как к вам обращаться',e_name:'Введите имя — минимум 2 символа.',l_type:'Тип проекта',o1:'Лендинг',o2:'Многостраничный сайт',o3:'Сайт-визитка',o4:'Редизайн',o5:'Доработка',o6:'Индивидуальная разработка',l_msg:'Сообщение',ph_msg:'Что нужно сделать и к какому сроку',e_msg:'Опишите задачу — минимум 10 символов.',
+send:'Обсудить проект в Telegram',send_ig:'Написать в Instagram',copy:'Скопировать текст заявки',f_note:'Заявка не отправляется автоматически: сообщение вы подтверждаете сами — в Telegram или Instagram. Черновик хранится только в этой вкладке браузера.',
+st_tg:'Telegram открыт, текст заявки подставлен в сообщение и скопирован в буфер обмена. Проверьте его и нажмите «Отправить» в Telegram. Если поле сообщения пустое — вставьте текст (Ctrl+V или «Вставить»). Пока вы не отправите сообщение, я заявку не получу.',st_tg_nc:'Telegram открыт с подставленным текстом. Скопировать автоматически не удалось: если поле сообщения пустое, скопируйте текст из поля ниже и вставьте в чат. Заявка не отправлена, пока вы сами не нажмёте «Отправить».',st_blocked:'Браузер не дал открыть Telegram автоматически. Нажмите «Открыть Telegram» ниже, а текст заявки скопируйте из поля ниже и вставьте в чат. Заявка не отправлена.',st_ig_ok:'Instagram открыт, текст заявки скопирован. Вставьте его в Direct (долгое нажатие → «Вставить» или Ctrl+V) и отправьте сами. Пока вы этого не сделали, заявка не отправлена.',st_ig_nc:'Instagram открыт, но скопировать текст автоматически не удалось. Скопируйте его кнопкой или из поля ниже, вставьте в Direct и отправьте сами. Заявка не отправлена.',st_ig_blocked:'Браузер заблокировал открытие Instagram. Воспользуйтесь кнопками ниже, а текст заявки скопируйте из поля. Заявка не отправлена.',st_copied:'Текст заявки скопирован.',st_cfail:'Не удалось скопировать автоматически — выделите текст в поле ниже и скопируйте вручную.',
+disc:'Обсудить эту услугу',ig_s:'Написать в Direct',tg_s:'Написать в Telegram',ph_t:'Телефон',ph_s:'Позвонить',go_tg:'Открыть Telegram',go_ig:'Открыть Direct',o7:'Другое',l_other:'Опишите свой тип проекта',ph_other:'Например: интерактивный сервис, веб-приложение или что-то другое...',e_other:'Опишите тип проекта — минимум 3 символа.',
+req_l:'Текст заявки (можно выделить и скопировать вручную)',sp5k:'Связь',
+rights:'Все права защищены.',up:'Наверх',
+pv_btn:'Просмотр здесь',pd_more:'Что в проекте',pj1d:'<li><b>Задача:</b> сделать учебный материал по TypeScript, который можно проходить в своём темпе и сразу практиковать.</li><li><b>Реализация:</b> уроки с примерами кода; стек — HTML5, CSS3, TypeScript.</li>',pj2d:'<li><b>Задача:</b> показать услуги и цены и дать посетителю возможность оставить заявку за минуту.</li><li><b>Реализация:</b> прайс, описание услуг, выбор услуги и форма записи; стек — HTML5, CSS3, JavaScript.</li>',pj3d:'<li><b>Задача:</b> передать настроение крафтовой кофейни и пекарни редакционным дизайном.</li><li><b>Реализация:</b> меню, демо-корзина и бронирование столика — это демонстрация интерфейса; стек — HTML5, CSS3, JavaScript, GitHub Pages.</li>',
+tb_y:'В портфолио',tb_n:'Ещё не в портфолио',hint_s:'Что указать в описании?',hint_l:'<li>Для чего сайт и для кого он</li><li>Желаемый срок</li><li>Примеры понравившихся сайтов</li><li>Есть ли логотип, тексты и фото</li>',
+ig_alt_t:'Instagram не открывается?',ig_alt_l:'Перейти в профиль',go_igp:'Профиль Instagram',
+pv_view:'Вид страницы',pv_desk:'Компьютер',pv_mob:'Смартфон',pv_open:'Открыть в новой вкладке ↗',pv_close:'Закрыть',pv_note:'Это живая демо-страница в рамке. Если она не загрузилась — откройте её в новой вкладке.',
+title:'Artem.dev — веб-разработчик | Сайты под ключ',desc:'Портфолио веб-разработчика Artem: быстрые адаптивные сайты на чистом коде — лендинги, сайты-визитки, редизайн и доработка.',ogd:'Быстрые адаптивные сайты на чистом коде: лендинги, визитки, редизайн, доработка. Украинская и русская версии.',
+msg_head:'Здравствуйте! Хочу обсудить проект (заявка с сайта Artem.dev).',m_name:'Имя',m_type:'Тип проекта',m_msg:'Описание задачи'
+};
+var UKd={menu_close:'Закрити меню',menu_open:'Відкрити меню',st_tg:'Telegram відкрито, текст заявки підставлено в повідомлення й скопійовано в буфер обміну. Перевірте його та натисніть «Надіслати» в Telegram. Якщо поле повідомлення порожнє — вставте текст (Ctrl+V або «Вставити»). Доки ви не надішлете повідомлення, я заявки не отримаю.',st_tg_nc:'Telegram відкрито з підставленим текстом. Скопіювати автоматично не вдалося: якщо поле повідомлення порожнє, скопіюйте текст із поля нижче й вставте в чат. Заявку не надіслано, доки ви самі не натиснете «Надіслати».',st_blocked:'Браузер не дав відкрити Telegram автоматично. Натисніть «Відкрити Telegram» нижче, а текст заявки скопіюйте з поля нижче й вставте в чат. Заявку не надіслано.',st_ig_ok:'Instagram відкрито, текст заявки скопійовано. Вставте його в Direct (довге натискання → «Вставити» або Ctrl+V) і надішліть самі. Доки ви цього не зробили, заявку не надіслано.',st_ig_nc:'Instagram відкрито, але скопіювати текст автоматично не вдалося. Скопіюйте його кнопкою або з поля нижче, вставте в Direct і надішліть самі. Заявку не надіслано.',st_ig_blocked:'Браузер заблокував відкриття Instagram. Скористайтеся кнопками нижче, а текст заявки скопіюйте з поля. Заявку не надіслано.',st_copied:'Текст заявки скопійовано.',st_cfail:'Не вдалося скопіювати автоматично — виділіть текст у полі нижче й скопіюйте вручну.',title:document.title,desc:document.querySelector('meta[name=description]').content,ogd:document.querySelector('meta[property="og:description"]').content,msg_head:'Доброго дня! Хочу обговорити проєкт (заявка з сайту Artem.dev).',m_name:'Ім’я',m_type:'Тип проєкту',m_msg:'Опис задачі'};
+
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var cache={},lang='uk',stKey=null,stCls='';
+$$('[data-i]').forEach(function(e){cache[e.dataset.i]=e.innerHTML});
+$$('[data-ph]').forEach(function(e){cache[e.dataset.ph]=e.getAttribute('placeholder')});
+$$('[data-aria]').forEach(function(e){cache[e.dataset.aria]=e.getAttribute('aria-label')});
+function t(k){var v=lang==='ru'?RU[k]:(cache[k]!==undefined?cache[k]:UKd[k]);return v!==undefined?v:(cache[k]||UKd[k]||k)}
+
+function setLang(l,save){
+  lang=l;document.documentElement.lang=l;
+  $$('[data-i]').forEach(function(e){e.innerHTML=t(e.dataset.i)});
+  $$('[data-ph]').forEach(function(e){e.placeholder=t(e.dataset.ph)});
+  $$('[data-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.dataset.aria))});
+  burger.setAttribute('aria-label',t(menu.classList.contains('open')?'menu_close':'menu_open'));
+  document.title=t('title');
+  $('meta[name=description]').content=t('desc');
+  $('meta[property="og:title"]').content=t('title');
+  $('meta[property="og:description"]').content=t('ogd');
+  $('meta[property="og:locale"]').content=l==='ru'?'ru_RU':'uk_UA';
+  $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+  if(stKey)showStatus(stKey,stCls);
+  if(noteKey)setNote(noteKey);
+  if(pvd.open)pvTitle();
+  if(save){try{localStorage.setItem('lang',l)}catch(e){}
+    document.documentElement.classList.add('swap');setTimeout(function(){document.documentElement.classList.remove('swap')},400)}
+}
+
+/* Меню */
+var burger=$('#burger'),menu=$('#menu');
+function setMenu(o){['main','.ftr','#totop'].forEach(function(s){var e=$(s);if(e){if(o)e.setAttribute('inert','');else e.removeAttribute('inert')}});menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',t(o?'menu_close':'menu_open'));document.body.classList.toggle('lock',o);if(o){var f=$('a',menu);if(f)setTimeout(function(){f.focus()},50)}}
+burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+$$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+window.addEventListener('resize',function(){if(window.innerWidth>=1080)setMenu(false)});
+$$('.lang button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.lang!==lang)setLang(b.dataset.lang,true)})});
+
+/* Прогрес, «нагору» */
+var bar=$('#progress'),totop=$('#totop'),tick=false;
+function onScroll(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=window.scrollY;
+    bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+    var s=y>700;totop.classList.toggle('show',s);totop.tabIndex=s?0:-1;tick=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* Підсвітка розділу + поява */
+var links=$$('.nav a');
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var s=$(a.getAttribute('href'));if(s)spy.observe(s)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+  $$('.rv').forEach(function(e){io.observe(e)});
+}else{$$('.rv').forEach(function(e){e.classList.add('in')})}
+
+/* Фільтр технологій */
+$$('.filters button').forEach(function(b){b.addEventListener('click',function(){
+  $$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  $$('#tech-grid .tc').forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.c===b.dataset.f)});
+})});
+
+$('#year').textContent=new Date().getFullYear();
+
+/* Форма: заявка → Telegram (основний канал) або Instagram (додатковий).
+   Нічого не надсилається з сайту: користувач сам підтверджує відправку в месенджері. */
+var form=$('#form'),stat=$('#stat'),copyBtn=$('#copy'),igBtn=$('#ig'),reqText=$('#req-text'),noteKey=null;
+var rules={name:function(v){return v.trim().length>=2},message:function(v){return v.trim().length>=10},other:function(v){return v.trim().length>=3}};
+function check(el){var ok=rules[el.name](el.value),f=el.closest('.fld');f.classList.toggle('bad',!ok);el.setAttribute('aria-invalid',String(!ok));return ok}
+var typeSel=form.elements.type,ox=$('#ox'),oi=form.elements.other;
+function isOther(){return typeSel.value==='other'}
+function fields(){return isOther()?['name','other','message']:['name','message']}
+function syncOther(){var o=isOther();ox.classList.toggle('open',o);oi.required=o;
+  if(o)ox.removeAttribute('inert');else{ox.setAttribute('inert','');oi.value='';oi.closest('.fld').classList.remove('bad');oi.removeAttribute('aria-invalid')}}
+typeSel.addEventListener('change',syncOther);syncOther();
+['name','other','message'].forEach(function(n){var el=form.elements[n];
+  el.addEventListener('blur',function(){if(el.value||el.closest('.fld').classList.contains('bad'))check(el)});
+  el.addEventListener('input',function(){if(el.closest('.fld').classList.contains('bad'))check(el)})});
+
+/* Чернетка лише в sessionStorage (поточна вкладка): не губимо текст, якщо браузер перезавантажить сторінку після повернення з месенджера */
+var DK='artem-draft';
+function saveDraft(){try{sessionStorage.setItem(DK,JSON.stringify({n:form.elements.name.value,t:typeSel.value,o:oi.value,m:form.elements.message.value}))}catch(e){}}
+function loadDraft(){try{var d=JSON.parse(sessionStorage.getItem(DK)||'null');if(!d)return;
+  form.elements.name.value=String(d.n||'').slice(0,80);
+  if(d.t&&Array.prototype.some.call(typeSel.options,function(o){return o.value===d.t}))typeSel.value=d.t;
+  syncOther();oi.value=isOther()?String(d.o||''):'';form.elements.message.value=String(d.m||'').slice(0,1500)}catch(e){}}
+$$('[data-type]').forEach(function(a){a.addEventListener('click',function(){typeSel.value=a.dataset.type;syncOther();saveDraft()})});
+
+function body(){var ty=form.elements.type,v=function(n){return form.elements[n].value.trim()};
+  return t('msg_head')+'\n\n'+t('m_name')+': '+v('name')+'\n'+t('m_type')+': '+ty.options[ty.selectedIndex].text+(isOther()?' — '+v('other'):'')+'\n\n'+t('m_msg')+':\n'+v('message')}
+function tgUrl(){return TG_URL+'?text='+encodeURIComponent(body())}
+function validate(){var bad=null;fields().forEach(function(n){var el=form.elements[n];if(!check(el)&&!bad)bad=el});if(bad){bad.focus();return false}return true}
+
+function legacyCopy(s){var a=null;try{a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,s.length);return document.execCommand('copy')}catch(e){return false}finally{if(a&&a.parentNode)a.parentNode.removeChild(a)}}
+function copyText(s){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s).then(function(){return true},function(){return legacyCopy(s)});
+  return Promise.resolve(legacyCopy(s));
+}
+/* Захист від повторних відкриттів (подвійний клік / дубль тапу) */
+var lockUntil=0;
+function locked(){var n=Date.now();if(n<lockUntil)return true;lockUntil=n+1500;return false}
+function openExt(u){var w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}return w}
+
+/* Що показувати під кнопками для кожного повідомлення */
+var SHOW={st_tg:{copy:1},st_tg_nc:{box:1,copy:1},st_blocked:{box:1,copy:1,tg:1},st_ig_ok:{copy:1,ig:1},st_ig_nc:{box:1,copy:1,ig:1},st_ig_blocked:{box:1,copy:1,ig:1}};
+function setNote(k){noteKey=k;$('#copy-note').textContent=k?t(k):''}
+function showStatus(k,c){var o=SHOW[k]||{};stKey=k;stCls=c;
+  stat.className='stat show '+c;$('#stat-t').textContent=t(k);
+  copyBtn.hidden=!o.copy;$('#reqbox').hidden=!o.box;
+  $('#tg-alt').hidden=!o.tg;$('#tg-alt').href=tgUrl();$('#ig-dm').hidden=!o.ig;$('#ig-pr').hidden=!o.ig;$('#alts').hidden=!(o.tg||o.ig);
+  if(o.box)reqText.value=body()}
+function hideStatus(){stKey=null;stat.className='stat';setNote(null)}
+function resetNoteOnShow(k,c){setNote(null);showStatus(k,c)}
+
+copyBtn.addEventListener('click',function(){
+  copyText(body()).then(function(ok){setNote(ok?'st_copied':'st_cfail');
+    if(!ok){$('#reqbox').hidden=false;reqText.value=body();reqText.focus();reqText.select()}});
+});
+
+/* Будь-яка зміна даних робить показаний статус застарілим */
+form.addEventListener('input',function(){if(stKey)hideStatus();saveDraft()});
+form.addEventListener('change',function(){if(stKey)hideStatus();saveDraft()});
+
+/* Telegram: перевірка → відкриваємо чат із готовим текстом. «Успіх» не показуємо: лише інструкція. */
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validate()||locked())return;
+  var txt=body(),cp=copyText(txt),w=openExt(tgUrl());
+  cp.then(function(ok){resetNoteOnShow(w?(ok?'st_tg':'st_tg_nc'):'st_blocked','info')});
+});
+
+/* Instagram: перевірка → копіюємо текст → відкриваємо Direct (ig.me). Параметра ?text= в Instagram немає. */
+igBtn.addEventListener('click',function(e){
+  e.preventDefault();
+  if(!validate()||locked())return;
+  var txt=body(),cp=copyText(txt),w=openExt(IG_DM);
+  cp.then(function(ok){resetNoteOnShow(w?(ok?'st_ig_ok':'st_ig_nc'):'st_ig_blocked','info')});
+});
+
+/* Перегляд демо: живий iframe у діалозі, перемикач «комп’ютер / смартфон» */
+var pvd=$('#pvd'),pvb=$('#pvd-b'),pvOpen=$('#pvd-open'),pvT=$('#pvd-t'),pvSrc=null;
+function pvTitle(){var c=pvSrc&&pvSrc.closest('.pj'),h=c&&c.querySelector('h3');if(h){pvT.textContent=h.textContent;var f=$('iframe',pvb);if(f)f.title=h.textContent}}
+function pvClear(){while(pvb.firstChild)pvb.removeChild(pvb.firstChild)}
+function pvLoad(u){pvClear();var f=document.createElement('iframe');f.referrerPolicy='no-referrer';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');f.src=u;pvb.appendChild(f);pvTitle()}
+function setView(v){pvd.dataset.view=v;$$('[data-vw]',pvd).forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.vw===v))})}
+if(typeof pvd.showModal==='function'){
+  $$('.pvb').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){
+    pvSrc=b;pvLoad(b.dataset.pv);pvOpen.href=b.dataset.pv;setView('desktop');pvd.showModal();document.body.classList.add('lock')})});
+  $$('[data-vw]',pvd).forEach(function(x){x.addEventListener('click',function(){setView(x.dataset.vw)})});
+  $('#pvd-x').addEventListener('click',function(){pvd.close()});
+  pvd.addEventListener('click',function(e){if(e.target===pvd)pvd.close()});
+  pvd.addEventListener('close',function(){pvClear();document.body.classList.remove('lock')});
+}
+
+loadDraft();
+
+/* Старт: UA за замовчуванням, збережений вибір має пріоритет */
+var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(saved==='ru')setLang('ru',false);
+})();
+</script>
+</body>
+</html>
